@@ -1,15 +1,31 @@
+package com.internship.tool.service;
 
-   public interface DocumentTemplateService {
+import com.internship.tool.entity.DocumentTemplate;
+import com.internship.tool.repository.DocumentTemplateRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
-    DocumentTemplate create(DocumentTemplate dto);
+import java.util.List;
 
-    List<DocumentTemplate> getAll();
+@Service
+@RequiredArgsConstructor
+public class DocumentTemplateService {
 
-    DocumentTemplate getById(Long id);
+    private final DocumentTemplateRepository repository;
 
-    DocumentTemplate update(Long id, DocumentTemplate dto);
+    public DocumentTemplate create(DocumentTemplate template) {
+        return repository.save(template);
+    }
 
-    void delete(Long id);
+    public List<DocumentTemplate> getAll() {
+        return repository.findAll();
+    }
+
+    public DocumentTemplate getById(Long id) {
+        return repository.findById(id).orElseThrow();
+    }
+
+    public void delete(Long id) {
+        repository.deleteById(id);
+    }
 }
-    
-
